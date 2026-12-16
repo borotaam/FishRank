@@ -4,6 +4,7 @@ using FishRank.Data;
 using FishRank.Models;
 using System.Collections.ObjectModel;
 using System.Windows;
+using System.ComponentModel;
 
 namespace FishRank.ViewModels
 {
@@ -122,7 +123,11 @@ namespace FishRank.ViewModels
             ObrisiUlovCommand = new RelayCommand(ObrisiUlov);
             OcistiFormuCommand = new RelayCommand(OcistiFormuTakmicara);
 
-            UcitajPoslednjeTakmicenje();
+            // Sprečava XAML Designer u Visual Studiju da pristupa bazi tokom dizajna
+            if (!DesignerProperties.GetIsInDesignMode(new DependencyObject()))
+            {
+                UcitajPoslednjeTakmicenje();
+            }
         }
 
         private void UcitajPoslednjeTakmicenje()

@@ -1,5 +1,6 @@
 ﻿using FishRank.Models;
 using Microsoft.EntityFrameworkCore;
+using System.IO;
 
 namespace FishRank.Data
 {
@@ -10,7 +11,8 @@ namespace FishRank.Data
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
-            optionsBuilder.UseSqlite("Data Source=fishrank.db");
+            string dbPath = Path.Combine(AppContext.BaseDirectory, "fishrank.db");
+            optionsBuilder.UseSqlite($"Data Source={dbPath}");
         }
     }
 }
